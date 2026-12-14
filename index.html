@@ -20,6 +20,9 @@
   .bar{position:sticky;top:0;z-index:5;background:rgba(30,31,34,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .bar-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .spacer{flex:1}
+  .vol{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .vol input{width:160px;accent-color:var(--accent);cursor:pointer}
+  #masterVal{min-width:2.5em;font-variant-numeric:tabular-nums}
   .btn{background:var(--accent);color:#1e1f22;border:0;border-radius:8px;padding:7px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
   main{max-width:1080px;margin:0 auto;padding:10px 20px 60px}
   section{margin-top:28px}
@@ -59,6 +62,11 @@
 </header>
 
 <div class="bar"><div class="bar-in">
+  <label class="vol" title="모든 임베드의 마스터 볼륨">
+    <span aria-hidden="true">🔊</span>
+    <input type="range" id="master" min="0" max="100" step="1" value="80" aria-label="마스터 볼륨">
+    <span id="masterVal">80</span>
+  </label>
   <span class="spacer"></span>
   <button class="btn" id="copy">본선 곡 복사</button>
 </div></div>
@@ -147,6 +155,7 @@ function onYouTubeIframeAPIReady(){
       playerVars: { start: Math.floor(p.start), rel: 0, playsinline: 1,
                     ...(p.end && !p.loop ? { end: Math.ceil(p.end) } : {}) },
       events: {
+        onReady: () => { p.ready = true; applyVol(p, true); },
         onStateChange: e => {
           if(e.data === YT.PlayerState.PLAYING) watch(p);
           if(e.data === YT.PlayerState.ENDED && p.loop){ p.player.seekTo(p.start, true); p.player.playVideo(); }
@@ -163,21 +172,32 @@ function onYouTubeIframeAPIReady(){
   });
 }
 
-// 재생 중 0.1초마다 위치를 보고 볼륨(페이드)과 반복을 처리해요. 사용자가 바꾼 볼륨은 기준값으로 존중해요.
+// 마스터 볼륨: 상단 슬라이더 값이 모든 임베드의 최대 볼륨이에요. 이 브라우저에 기억해요.
+let master = 80;
+try { const v = localStorage.getItem("ssabuk2026-master"); if(v !== null) master = Math.max(0, Math.min(100, +v)); } catch {}
+
+// 페이드 배율(0~1) × 마스터 볼륨 = 실제 볼륨
+function fadeK(p){
+  if(!(p.fade > 0)) return 1;
+  const pl = p.player, t = pl.getCurrentTime(), e = p.end || pl.getDuration();
+  return Math.max(0, Math.min(1, (t - p.start) / p.fade, (e - t) / p.fade));
+}
+function applyVol(p, force){
+  if(!p.ready) return;
+  const v = Math.round(master * fadeK(p));
+  if(force || v !== p.vol){ p.player.setVolume(v); p.vol = v; }
+}
+
+// 재생 중 0.1초마다 위치를 보고 볼륨(페이드)과 반복을 처리해요.
 function watch(p){
   if(p.timer) return;
-  if(p.base == null) p.base = p.player.getVolume() || 100;  // 반복·버퍼링 후 재시작해도 줄어든 볼륨을 기준으로 삼지 않게
+  applyVol(p, true);
   p.timer = setInterval(()=>{
     const pl = p.player;
     if(pl.getPlayerState() !== YT.PlayerState.PLAYING){ clearInterval(p.timer); p.timer = null; return; }
-    const t = pl.getCurrentTime(), s = p.start, e = p.end || pl.getDuration();
-    if(p.loop && t >= e - 0.1){ pl.seekTo(s, true); return; }
-    if(p.fade > 0){
-      const k = Math.max(0, Math.min(1, (t - s) / p.fade, (e - t) / p.fade));
-      if(k < 1){ pl.setVolume(Math.round(p.base * k)); p.fading = true; }
-      else if(p.fading){ pl.setVolume(p.base); p.fading = false; }
-      else p.base = pl.getVolume();
-    }
+    const e = p.end || pl.getDuration();
+    if(p.loop && pl.getCurrentTime() >= e - 0.1){ pl.seekTo(p.start, true); return; }
+    applyVol(p);
   }, 100);
 }
 
@@ -227,6 +247,15 @@ document.getElementById("copy").onclick = async () => {
 };
 
 render();
+
+const slider = document.getElementById("master"), masterVal = document.getElementById("masterVal");
+slider.value = master; masterVal.textContent = master;
+slider.oninput = () => {
+  master = +slider.value; masterVal.textContent = master;
+  try { localStorage.setItem("ssabuk2026-master", master); } catch {}
+  players.forEach(p => applyVol(p, true));
+};
+
 if(players.length){
   const s = document.createElement("script");
   s.src = "https://www.youtube.com/iframe_api";
