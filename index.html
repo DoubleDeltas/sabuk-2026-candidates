@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>싸벅음추 2026 · 신청곡 리스트</title>
+<style>
+  :root{
+    --bg:#1e1f22; --panel:#2b2d31; --card:#313338; --line:#3f4147;
+    --text:#e6e7ea; --muted:#9a9ca3; --accent:#f0b232;
+    --a:#5aa9ff; --b:#58d6a4; --g:#f0b232; --d:#ff7a9c; --e:#b48cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.55}
+  header{padding:36px 20px 20px;max-width:1080px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:28px;letter-spacing:-.5px}
+  h1 small{font-size:14px;color:var(--muted);font-weight:500;margin-left:8px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(30,31,34,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .spacer{flex:1}
+  .btn{background:var(--accent);color:#1e1f22;border:0;border-radius:8px;padding:7px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+  main{max-width:1080px;margin:0 auto;padding:10px 20px 60px}
+  section{margin-top:28px}
+  .sec-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;border-left:4px solid var(--c);padding-left:12px;margin-bottom:12px}
+  .sec-h h2{margin:0;font-size:22px;color:var(--c);display:flex;align-items:center;gap:8px;font-family:"Times New Roman",Georgia,serif;font-weight:600}
+  .sec-h h2 .ch{font-size:60px;line-height:1;font-style:italic;position:relative;top:-.07em}
+  .sec-h h2 .ch-a{top:-.13em}
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:18px;align-items:flex-start}
+  .card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .embed{flex:none;width:420px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#111214;border:1px solid var(--line);position:relative}
+  .embed iframe,.embed>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .embed .err{display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--muted);font-size:13px}
+  .seg{font-size:11.5px;color:var(--muted)}
+  @media (max-width:820px){ .card{flex-direction:column} .embed{width:100%} }
+  .card.pick{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+  .title{font-weight:700;font-size:15px}
+  .title a{color:inherit;text-decoration:none}
+  .title a:hover{color:var(--c);text-decoration:underline}
+  .artist{color:var(--muted);font-size:13px}
+  .head{display:flex;align-items:center;gap:14px}
+  .cover{width:72px;height:72px;flex:none;border-radius:8px;object-fit:cover;background:#25262a;border:1px solid var(--line)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#25262a;color:var(--muted);border:1px solid var(--line)}
+  .tag.warn{color:#ffb4a0;border-color:#6a3b33}
+  .note{font-size:13.5px;color:#cfd1d6;margin:0;white-space:pre-line}
+  .empty{color:var(--muted);font-size:13.5px;border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+  footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent);color:#1e1f22;font-weight:700;padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍔 싸벅음추 2026 <small>신청곡 리스트</small></h1>
+  <p class="sub">하이라이트된 곡을 우선 등록하고, 아는 곡인 경우 같은 채널의 다른 곡으로 넣어주세요.</p>
+</header>
+
+<div class="bar"><div class="bar-in">
+  <span class="spacer"></span>
+  <button class="btn" id="copy">본선 곡 복사</button>
+</div></div>
+
+<main id="main"></main>
+
+<footer>곡 제목을 누르면 링크가 열려요.</footer>
+<div class="toast" id="toast">복사했어요</div>
+
+<script>
+/* ============================================================
+   ✏️ 여기만 수정하면 돼요
+   ------------------------------------------------------------
+   한 곡 = { ... } 한 줄. 아래 형식을 복사해서 SONGS 안에 붙여넣으세요.
+
+   g      : 그룹  "a"=α 알파  "b"=β 베타  "g"=γ 감마  "d"=δ 델타  "e"=ε 엡실론
+   star   : 하이라이트(우선 등록)할 곡이면 true (생략하면 예비곡)
+   artist : 아티스트
+   title  : 곡 제목
+   link   : 유튜브 링크
+   len    : 길이 (생략 가능, 예: "4:32")
+   note   : 한줄평
+   known  : 마전이 알 것 같으면 true (생략 가능)
+   cover  : 자켓 이미지 주소 (생략하면 유튜브 썸네일을 자동으로 씀)
+
+   ▶ 오른쪽 임베드 (모두 생략 가능)
+   start  : 시작 지점 (예: "1:21" 또는 81)
+   end    : 끝 지점 (생략하면 곡 끝까지)
+   fade   : 페이드 인/아웃 길이(초) (예: 3)
+   loop   : 구간 반복이면 true
+   embed  : false로 하면 임베드를 숨김
+
+   예시)
+   {g:"a", star:true, artist:"아티스트", title:"곡 제목", link:"https://youtu.be/...", len:"4:32", note:"한줄평"},
+   ============================================================ */
+const SONGS = [
+  {g:"b", star:true, artist:"Silentroom vs. Frums", title:"Aegleseeker, over the Horizon", link:"https://www.youtube.com/watch?v=6atS7dyEmTY",
+   start:"1:00", end:"1:40", fade:3, loop:true,
+   note:`"And in that light I find deliverance."
+"그리고 그 빛 속에서 나는 구원을 찾았다."
+
+리듬게임 ARCAEA의 간판 수록곡, 작년 30강까지 올라갔던 Aegleseeker의 또 다른 풀 버전.
+이 곡의 작곡가는 Silentroom과 Frums 두 명으로, 작년 출품한 것은 Silentroom이 확장한 "Afterworld" 버전이었다.
+
+이번 싸벅에선 Frums의 "Over the Horizon" 버전을 소개한다.
+Frums의 야성은 작년 59강 "XNOR XNOR XNOR"의 월화수목금토일로 증명되었다. 이제 그가 말아주는 전자적 질규(窒叫)를 들어보라.`},
+];
+
+const GROUPS = [
+  {id:"a", name:"α"},
+  {id:"b", name:"β"},
+  {id:"g", name:"γ"},
+  {id:"d", name:"δ"},
+  {id:"e", name:"ε"},
+];
+
+const color = id => getComputedStyle(document.documentElement).getPropertyValue("--"+id).trim();
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// 자켓: cover 칸에 이미지 주소가 있으면 그걸 쓰고, 없으면 유튜브 썸네일을 정사각형으로 잘라 써요.
+const ytId = url => (String(url||"").match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/) || [])[1];
+function coverTag(x){
+  const id = ytId(x.link);
+  const src = x.cover || (id && `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+  if(!src) return "";
+  const fallback = id && !x.cover ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/mqdefault.jpg'"` : "";
+  return `<img class="cover" src="${esc(src)}" alt="" loading="lazy"${fallback}>`;
+}
+
+// 임베드: start~end 구간을 재생하고, fade초만큼 페이드 인/아웃, loop면 구간 반복.
+const toSec = v => v==null||v==="" ? null : typeof v==="number" ? v
+  : String(v).split(":").reduce((a,b)=>a*60+Number(b),0);
+const players = [];
+function embedTag(x){
+  const id = ytId(x.link);
+  if(!id || x.embed===false) return "";
+  const i = players.length;
+  players.push({x, id, start:toSec(x.start)||0, end:toSec(x.end), fade:Number(x.fade)||0, loop:!!x.loop});
+  return `<div class="embed"><div id="yt-${i}"></div></div>`;
+}
+
+function onYouTubeIframeAPIReady(){
+  players.forEach((p,i)=>{
+    p.player = new YT.Player(`yt-${i}`, {
+      videoId: p.id,
+      playerVars: { start: Math.floor(p.start), rel: 0, playsinline: 1,
+                    ...(p.end && !p.loop ? { end: Math.ceil(p.end) } : {}) },
+      events: {
+        onStateChange: e => {
+          if(e.data === YT.PlayerState.PLAYING) watch(p);
+          if(e.data === YT.PlayerState.ENDED && p.loop){ p.player.seekTo(p.start, true); p.player.playVideo(); }
+        },
+        onError: e => {
+          const box = document.getElementById(`yt-${i}`);
+          const msg = {2:"잘못된 영상 주소", 5:"HTML5 재생 오류", 100:"삭제되었거나 비공개인 영상",
+                       101:"업로더가 외부 재생을 막은 영상", 150:"업로더가 외부 재생을 막은 영상",
+                       153:"재생 위치(Referer) 정보가 없어 막힘"}[e.data] || "알 수 없는 오류";
+          box.outerHTML = `<div class="err">여기서는 재생할 수 없어요<br>(${e.data}: ${msg})<br>제목을 눌러 유튜브에서 들어주세요</div>`;
+        }
+      }
+    });
+  });
+}
+
+// 재생 중 0.1초마다 위치를 보고 볼륨(페이드)과 반복을 처리해요. 사용자가 바꾼 볼륨은 기준값으로 존중해요.
+function watch(p){
+  if(p.timer) return;
+  if(p.base == null) p.base = p.player.getVolume() || 100;  // 반복·버퍼링 후 재시작해도 줄어든 볼륨을 기준으로 삼지 않게
+  p.timer = setInterval(()=>{
+    const pl = p.player;
+    if(pl.getPlayerState() !== YT.PlayerState.PLAYING){ clearInterval(p.timer); p.timer = null; return; }
+    const t = pl.getCurrentTime(), s = p.start, e = p.end || pl.getDuration();
+    if(p.loop && t >= e - 0.1){ pl.seekTo(s, true); return; }
+    if(p.fade > 0){
+      const k = Math.max(0, Math.min(1, (t - s) / p.fade, (e - t) / p.fade));
+      if(k < 1){ pl.setVolume(Math.round(p.base * k)); p.fading = true; }
+      else if(p.fading){ pl.setVolume(p.base); p.fading = false; }
+      else p.base = pl.getVolume();
+    }
+  }, 100);
+}
+
+function render(){
+  const main = document.getElementById("main"); main.innerHTML = "";
+  GROUPS.forEach(G=>{
+    const items = SONGS.filter(x=>x.g===G.id);
+    const sec = document.createElement("section");
+    sec.style.setProperty("--c", color(G.id));
+    sec.innerHTML = `<div class="sec-h"><h2>Channel <span class="ch ch-${G.id}">${G.name}</span></h2></div>`;
+    if(!items.length){
+      sec.insertAdjacentHTML("beforeend", `<div class="empty">아직 곡이 없어요</div>`);
+    } else {
+      const grid = document.createElement("div"); grid.className = "grid";
+      items.forEach(x=>{
+        const t = x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title);
+        grid.insertAdjacentHTML("beforeend", `
+          <div class="card${x.star?" pick":""}">
+            <div class="card-body">
+              <div class="head">
+                ${coverTag(x)}
+                <div><div class="title">${t}</div><div class="artist">${esc(x.artist)}</div></div>
+              </div>
+              ${x.len||x.known?`<div class="tags">
+                ${x.len?`<span class="tag">${esc(x.len)}</span>`:""}
+                ${x.known?'<span class="tag warn">아는 곡일 수도</span>':""}
+              </div>`:""}
+              ${x.note?`<p class="note">${esc(x.note)}</p>`:""}
+            </div>
+            ${embedTag(x)}
+          </div>`);
+      });
+      sec.appendChild(grid);
+    }
+    main.appendChild(sec);
+  });
+}
+
+document.getElementById("copy").onclick = async () => {
+  const picked = SONGS.filter(x=>x.star);
+  const text = picked.map(x=>[x.link || `${x.artist} - ${x.title}`, x.note].filter(Boolean).join("\n")).join("\n\n");
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const toast = document.getElementById("toast");
+  toast.textContent = `${picked.length}곡 복사했어요` + (picked.length>15 ? " (15곡 초과!)" : "");
+  toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"), 1600);
+};
+
+render();
+if(players.length){
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>
