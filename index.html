@@ -90,47 +90,8 @@
 <footer>곡 제목을 누르면 링크가 열려요.</footer>
 <div class="toast" id="toast">복사했어요</div>
 
+<script src="songs.js"></script>
 <script>
-/* ============================================================
-   ✏️ 여기만 수정하면 돼요
-   ------------------------------------------------------------
-   한 곡 = { ... } 한 줄. 아래 형식을 복사해서 SONGS 안에 붙여넣으세요.
-
-   g      : 그룹  "a"=α 알파  "b"=β 베타  "g"=γ 감마  "d"=δ 델타  "e"=ε 엡실론
-   star   : 하이라이트(우선 등록)할 곡이면 true (생략하면 예비곡)
-   artist : 아티스트
-   title  : 곡 제목
-   link   : 유튜브 링크
-   len    : 길이 (생략 가능, 예: "4:32")
-   note   : 한줄평 (글 안에 [보이는 글자](https://주소) 로 쓰면 링크가 돼요)
-   known  : 마전이 알 것 같으면 true (생략 가능)
-   cover  : 자켓 이미지 주소 (생략하면 유튜브 썸네일을 자동으로 씀)
-   color  : 카드 하이라이트 색 (예: "#4a3a78"). 카드 높이 50% 지점부터 아래로 갈수록 이 색이 돼요
-
-   ▶ 오른쪽 임베드 (모두 생략 가능)
-   start  : 시작 지점 (예: "1:21" 또는 81)
-   end    : 끝 지점 (생략하면 곡 끝까지)
-   fade   : 페이드 인/아웃 길이(초) (예: 3)
-   loop   : 구간 반복이면 true
-   loud   : 소리가 큰 곡이면 true (하이라이트 옆에 ㏈↑ 데시벨 경고 표시)
-   embed  : false로 하면 임베드를 숨김
-
-   예시)
-   {g:"a", star:true, artist:"아티스트", title:"곡 제목", link:"https://youtu.be/...", len:"4:32", note:"한줄평"},
-   ============================================================ */
-const SONGS = [
-  {g:"b", star:true, artist:"Silentroom vs. Frums", title:"Aegleseeker, over the Horizon", link:"https://www.youtube.com/watch?v=6atS7dyEmTY",
-   start:"4:19", end:"5:00", fade:3, loop:true, loud:true, color:"#4a3a78",
-   note:`"And in that light I find deliverance."
-"그리고 그 빛 속에서 나는 구원을 찾았다."
-
-리듬게임 ARCAEA의 간판 수록곡, 작년 30강까지 올라갔던 Aegleseeker의 또 다른 풀 버전.
-이 곡의 작곡가는 Silentroom과 Frums 두 명으로, 작년 출품한 것은 Silentroom이 확장한 ["Afterworld" 버전](https://www.youtube.com/watch?v=wq7BdtAFU5w)이었다.
-
-이번 싸벅에선 Frums의 "Over the Horizon" 버전을 소개한다.
-Frums의 야성은 작년 59강 ["XNOR XNOR XNOR"](https://www.youtube.com/watch?v=3qnrewFcnQs)의 월화수목금토일로 증명되었다. 이제 그가 말아주는 전자적 질규(窒叫)를 들어보라.`},
-];
-
 const GROUPS = [
   {id:"a", name:"α"},
   {id:"b", name:"β"},
