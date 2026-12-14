@@ -49,6 +49,7 @@
   .tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#25262a;color:var(--muted);border:1px solid var(--line)}
   .tag.warn{color:#ffb4a0;border-color:#6a3b33}
   .note{font-size:13.5px;color:#cfd1d6;margin:0;white-space:pre-line}
+  .note a{color:var(--c);text-decoration:underline;text-underline-offset:2px}
   .empty{color:var(--muted);font-size:13.5px;border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
   footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12.5px}
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--accent);color:#1e1f22;font-weight:700;padding:8px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
@@ -89,7 +90,7 @@
    title  : 곡 제목
    link   : 유튜브 링크
    len    : 길이 (생략 가능, 예: "4:32")
-   note   : 한줄평
+   note   : 한줄평 (글 안에 [보이는 글자](https://주소) 로 쓰면 링크가 돼요)
    known  : 마전이 알 것 같으면 true (생략 가능)
    cover  : 자켓 이미지 주소 (생략하면 유튜브 썸네일을 자동으로 씀)
 
@@ -105,15 +106,15 @@
    ============================================================ */
 const SONGS = [
   {g:"b", star:true, artist:"Silentroom vs. Frums", title:"Aegleseeker, over the Horizon", link:"https://www.youtube.com/watch?v=6atS7dyEmTY",
-   start:"1:00", end:"1:40", fade:3, loop:true,
+   start:"4:19", end:"4:53", fade:3, loop:true,
    note:`"And in that light I find deliverance."
 "그리고 그 빛 속에서 나는 구원을 찾았다."
 
 리듬게임 ARCAEA의 간판 수록곡, 작년 30강까지 올라갔던 Aegleseeker의 또 다른 풀 버전.
-이 곡의 작곡가는 Silentroom과 Frums 두 명으로, 작년 출품한 것은 Silentroom이 확장한 "Afterworld" 버전이었다.
+이 곡의 작곡가는 Silentroom과 Frums 두 명으로, 작년 출품한 것은 Silentroom이 확장한 ["Afterworld" 버전](https://www.youtube.com/watch?v=wq7BdtAFU5w)이었다.
 
 이번 싸벅에선 Frums의 "Over the Horizon" 버전을 소개한다.
-Frums의 야성은 작년 59강 "XNOR XNOR XNOR"의 월화수목금토일로 증명되었다. 이제 그가 말아주는 전자적 질규(窒叫)를 들어보라.`},
+Frums의 야성은 작년 59강 ["XNOR XNOR XNOR"](https://www.youtube.com/watch?v=3qnrewFcnQs)의 월화수목금토일로 증명되었다. 이제 그가 말아주는 전자적 질규(窒叫)를 들어보라.`},
 ];
 
 const GROUPS = [
@@ -126,6 +127,9 @@ const GROUPS = [
 
 const color = id => getComputedStyle(document.documentElement).getPropertyValue("--"+id).trim();
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// 한줄평 안의 [보이는 글자](https://주소) 를 링크로 바꿔요.
+const noteHtml = s => esc(s).replace(/\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/g,
+  (_, text, url) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`);
 
 // 자켓: cover 칸에 이미지 주소가 있으면 그걸 쓰고, 없으면 유튜브 썸네일을 정사각형으로 잘라 써요.
 const ytId = url => (String(url||"").match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/) || [])[1];
@@ -226,7 +230,7 @@ function render(){
                 ${x.len?`<span class="tag">${esc(x.len)}</span>`:""}
                 ${x.known?'<span class="tag warn">아는 곡일 수도</span>':""}
               </div>`:""}
-              ${x.note?`<p class="note">${esc(x.note)}</p>`:""}
+              ${x.note?`<p class="note">${noteHtml(x.note)}</p>`:""}
             </div>
             ${embedTag(x)}
           </div>`);
