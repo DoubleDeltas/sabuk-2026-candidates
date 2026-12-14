@@ -6,18 +6,19 @@
 <title>싸벅음추 2026 · 신청곡 리스트</title>
 <style>
   :root{
-    --bg:#1e1f22; --panel:#2b2d31; --card:#313338; --line:#3f4147;
+    --bg:#1e1f22; --head:#111214; --panel:#2b2d31; --card:#313338; --line:#3f4147;
     --text:#e6e7ea; --muted:#9a9ca3; --accent:#f0b232;
     --a:#5aa9ff; --b:#58d6a4; --g:#f0b232; --d:#ff7a9c; --e:#b48cff;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);
     font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.55}
-  header{padding:36px 20px 20px;max-width:1080px;margin:0 auto}
+  header{background:var(--head)}
+  .hd-in{padding:36px 20px 20px;max-width:1080px;margin:0 auto}
   h1{margin:0 0 6px;font-size:28px;letter-spacing:-.5px}
   h1 small{font-size:14px;color:var(--muted);font-weight:500;margin-left:8px}
   .sub{color:var(--muted);font-size:14px;margin:0}
-  .bar{position:sticky;top:0;z-index:5;background:rgba(30,31,34,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(17,18,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .bar-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .spacer{flex:1}
   .vol{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
@@ -57,10 +58,10 @@
 </style>
 </head>
 <body>
-<header>
+<header><div class="hd-in">
   <h1>🍔 싸벅음추 2026 <small>신청곡 리스트</small></h1>
   <p class="sub">하이라이트된 곡을 우선 등록하고, 아는 곡인 경우 같은 채널의 다른 곡으로 넣어주세요.</p>
-</header>
+</div></header>
 
 <div class="bar"><div class="bar-in">
   <label class="vol" title="모든 임베드의 마스터 볼륨">
