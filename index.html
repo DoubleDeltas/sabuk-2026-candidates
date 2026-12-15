@@ -219,8 +219,10 @@ function watch(p){
   p.timer = setInterval(()=>{
     const pl = p.player;
     if(pl.getPlayerState() !== YT.PlayerState.PLAYING){ clearInterval(p.timer); p.timer = null; return; }
-    const e = p.end || pl.getDuration();
-    if(p.loop && pl.getCurrentTime() >= e - 0.1){ pl.seekTo(p.start, true); return; }
+    const e = p.end || pl.getDuration(), t = pl.getCurrentTime();
+    // start보다 앞으로 옮기면 start로 되돌려요. (0.5초 여유는 시작 직후의 오차용)
+    if(t < p.start - 0.5){ pl.seekTo(p.start, true); return; }
+    if(p.loop && t >= e - 0.1){ pl.seekTo(p.start, true); return; }
     applyVol(p);
   }, 100);
 }
