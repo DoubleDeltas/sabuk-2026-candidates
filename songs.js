@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    한 곡 = { ... } 하나. 아래 예시를 복사해서 SONGS 안에 붙여넣으세요.
    형식: 한 줄에 필드 하나, `이름: 값,` (콜론 뒤 한 칸).
-   필드 순서: g, star, artist, title, link, len, known, start, end, fade, loop, loud, embed, cover, color, note
+   필드 순서: g, star, artist, title, link, len, known, start, end, fade, loop, loud, flash, embed, cover, color, note
    note는 맨 끝에 두고 백틱(`)으로 감싸요. 여는 백틱 뒤와 닫는 백틱 앞에서 줄을 바꾸고,
    본문은 다른 필드보다 한 단계 더 들여 써요. 공통 들여쓰기와 앞뒤 빈 줄은 페이지가 알아서 지워요.
    곡과 곡 사이는 빈 줄 하나.
@@ -24,7 +24,8 @@
    end    : 끝 지점 (생략하면 곡 끝까지)
    fade   : 페이드 인/아웃 길이(초) (예: 3)
    loop   : 구간 반복이면 true
-   loud   : 소리가 큰 곡이면 true (하이라이트 옆에 ⚠︎ ㏈ 데시벨 경고 표시)
+   loud   : 소리가 큰 곡이면 true (하이라이트 옆에 ⚠︎ dB 데시벨 경고 표시)
+   flash  : 영상에 번쩍임이 있으면 true (하이라이트 옆에 ⚠︎ Ps 광과민성 경고 표시)
    embed  : false로 하면 임베드를 숨김
 
    예시)
@@ -104,6 +105,7 @@ const SONGS = [
     end: "1:27",
     fade: 3,
     loop: true,
+    flash: true,
     color: "#7a2a33",
     note: `
       2023년 작곡된 이 곡은 리듬게임 DJMAX RESPECT V의 EXTENSION 4 DLC에 수록되었다.
