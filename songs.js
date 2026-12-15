@@ -43,4 +43,9 @@ Frums의 야성은 작년 59강 ["XNOR XNOR XNOR"](https://www.youtube.com/watch
 
 리듬게임 DEEMO를 플레이하는 모든 유저가 처음 마주한 이 곡은
 게임의 배경에 대한 설명을 단 2분짜리 곡에 녹여내었다.`},
+
+  {g:"d", star:true, artist:"NieN", title:"Stay Alive", link:"https://www.youtube.com/watch?v=9ERe9FTCg8Y",
+   start:"0:58", end:"1:27", fade:3, loop:true, color:"#7a2a33",
+   note:`2023년 작곡된 이 곡은 리듬게임 DJMAX RESPECT V의 EXTENSION 4 DLC에 수록되었다.
+AI 사용 논란이 지금보다 더 거셌던 당시 배경 애니메이션(BGA)에 Midjourney를 사용했음에도 큰 호응을 얻었는데 그 이유는...`},
 ];
