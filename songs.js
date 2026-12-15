@@ -65,11 +65,11 @@ const SONGS = [
       "And in that light I find deliverance."
       "그리고 그 빛 속에서 나는 구원을 찾는다."
 
-      리듬게임 ARCAEA의 간판 수록곡, 작년 30강까지 올라갔던 Aegleseeker의 또 다른 풀 버전.
-      이 곡의 작곡가는 Silentroom과 Frums 두 명으로, 작년 출품한 것은 Silentroom의 확장판인 ["Afterworld"](https://www.youtube.com/watch?v=wq7BdtAFU5w) 버전이었다.
+      리듬게임 ARCAEA의 간판 수록곡, 작년 30강까지 올라갔던 [Aegleseeker](https://www.youtube.com/watch?v=wq7BdtAFU5w)의 또 다른 풀 버전.
+      이 곡의 작곡가는 Silentroom과 Frums 두 명으로, 작년 출품한 것은 Silentroom의 확장판인 "Afterworld" 버전이었다.
 
       이번 싸벅에선 Frums의 "Over the Horizon" 버전을 소개한다.
-      Frums의 야성은 작년 59강 ["XNOR XNOR XNOR"](https://www.youtube.com/watch?v=3qnrewFcnQs)의 월화수목금토일로 증명되었다. 이제 그가 말아주는, 빛 속에서 구원을 찾는 이의 전자적 질규(窒叫)를 들어보라.
+      Frums의 야성은 작년 59강 [XNOR XNOR XNOR](https://www.youtube.com/watch?v=3qnrewFcnQs)의 월화수목금토일로 증명되었다. 이제 그가 말아주는, 빛 속에서 구원을 찾는 이의 전자적 질규(窒叫)를 들어보라.
     `,
   },
 
@@ -86,12 +86,12 @@ const SONGS = [
     cover: "covers/dream.jpg",
     color: "#2f5a3e",
     note: `
-      이곳은 아주 아름답고, 애절한 꿈 속이다.
+      "이곳은 아주 아름답고, 애절한 꿈 속이다."
 
       리듬게임 DEEMO를 플레이하는 모든 유저가 처음 마주한 이 곡은
-      2분이라는 짧은 시간 안에 앞으로 비출 게임의 무대에 대한 모든 것을 전달했다.
+      2분이라는 짧은 시간 안에, 그 게임의 아이덴티티를 온전히 전달했다.
 
-      그리고, 지금까지도...
+      나 또한 12년 전부터 아직 그 꿈 속을 유영하고 있다. 깨지 않아도 되지 않을까.
     `,
   },
 
@@ -106,6 +106,7 @@ const SONGS = [
     fade: 3,
     loop: true,
     flash: true,
+    cover: "covers/stayalive.jpg",
     color: "#7a2a33",
     note: `
       2023년 작곡된 이 곡은 리듬게임 DJMAX RESPECT V의 EXTENSION 4 DLC에 수록되었다.
