@@ -29,6 +29,7 @@
   .sec-h h2{margin:0;font-size:22px;color:var(--c);display:flex;align-items:center;gap:8px;font-family:"Times New Roman",Georgia,serif;font-weight:600}
   .sec-h h2 .ch{font-size:60px;line-height:1;font-style:italic;position:relative;top:-.07em}
   .sec-h h2 .ch-a{top:-.13em}
+  .sec-h .subt{font-size:14px;font-weight:700;letter-spacing:.22em;color:var(--c);opacity:.75}
   .grid{display:grid;grid-template-columns:1fr;gap:12px}
   .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
   .card-row{display:flex;gap:18px;align-items:flex-start;border-top:1px solid var(--line);padding-top:12px}
@@ -100,11 +101,12 @@
 <script src="songs.js"></script>
 <script>
 const GROUPS = [
-  {id:"a", name:"α"},
-  {id:"b", name:"β"},
-  {id:"g", name:"γ"},
-  {id:"d", name:"δ"},
-  {id:"e", name:"ε"},
+  // sub: 채널 부제 (비워 두면 표시 안 함)
+  {id:"a", name:"α", sub:"ATMOSPHERE"},
+  {id:"b", name:"β", sub:"BUILD-UP"},
+  {id:"g", name:"γ", sub:"GOOSEBUMPS"},
+  {id:"d", name:"δ", sub:"DELIVERY"},
+  {id:"e", name:"ε", sub:"EARR*PE"},
 ];
 
 const color = id => getComputedStyle(document.documentElement).getPropertyValue("--"+id).trim();
@@ -235,7 +237,7 @@ function render(){
     const items = SONGS.filter(x=>x.g===G.id);
     const sec = document.createElement("section");
     sec.style.setProperty("--c", color(G.id));
-    sec.innerHTML = `<div class="sec-h"><h2>Channel <span class="ch ch-${G.id}">${G.name}</span></h2></div>`;
+    sec.innerHTML = `<div class="sec-h"><h2>Channel <span class="ch ch-${G.id}">${G.name}</span></h2>${G.sub?`<span class="subt">${esc(G.sub)}</span>`:""}</div>`;
     if(!items.length){
       sec.insertAdjacentHTML("beforeend", `<div class="empty">아직 곡이 없어요</div>`);
     } else {
