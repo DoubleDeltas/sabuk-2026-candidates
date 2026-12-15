@@ -27,7 +27,7 @@
    ============================================================ */
 const SONGS = [
   {g:"b", star:true, artist:"Silentroom vs. Frums", title:"Aegleseeker, over the Horizon", link:"https://www.youtube.com/watch?v=6atS7dyEmTY",
-   start:"4:19", end:"5:00", fade:3, loop:true, loud:true, color:"#4a3a78",
+   start:"4:19", end:"5:00", fade:3, loop:true, loud:true, cover:"covers/aegleseeker.jpg", color:"#4a3a78",
    note:`"And in that light I find deliverance."
 "그리고 그 빛 속에서 나는 구원을 찾는다."
 
@@ -36,4 +36,13 @@ const SONGS = [
 
 이번 싸벅에선 Frums의 "Over the Horizon" 버전을 소개한다.
 Frums의 야성은 작년 59강 ["XNOR XNOR XNOR"](https://www.youtube.com/watch?v=3qnrewFcnQs)의 월화수목금토일로 증명되었다. 이제 그가 말아주는, 빛 속에서 구원을 찾는 이의 전자적 질규(窒叫)를 들어보라.`},
+
+  {g:"a", star:true, artist:"Rabpit", title:"Dream", link:"https://www.youtube.com/watch?v=UtAkwAYXcZo",
+   start:"2:12", end:"2:53", fade:3, loop:true, cover:"covers/dream.jpg", color:"#2f5a3e",
+   note:`이곳은 아주 아름다운 꿈 속이다.
+
+리듬게임 DEEMO를 플레이하는 모든 유저가 처음 마주한 이 곡은
+게임에 대한 설명을 단 4분 안에 녹여냈다.
+
+그리고 그 기억은 12년이 지난 지금까지 내 일부가 되어 있다.`},
 ];
