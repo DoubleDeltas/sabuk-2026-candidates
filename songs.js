@@ -1,7 +1,12 @@
 /* ============================================================
    ✏️ 곡 데이터 — 이 파일만 수정하면 돼요
    ------------------------------------------------------------
-   한 곡 = { ... } 한 줄. 아래 형식을 복사해서 SONGS 안에 붙여넣으세요.
+   한 곡 = { ... } 하나. 아래 예시를 복사해서 SONGS 안에 붙여넣으세요.
+   형식: 한 줄에 필드 하나, `이름: 값,` (콜론 뒤 한 칸).
+   필드 순서: g, star, artist, title, link, len, known, start, end, fade, loop, loud, embed, cover, color, note
+   note는 맨 끝에 두고 백틱(`)으로 감싸요. 여는 백틱 뒤와 닫는 백틱 앞에서 줄을 바꾸고,
+   본문은 다른 필드보다 한 단계 더 들여 써요. 공통 들여쓰기와 앞뒤 빈 줄은 페이지가 알아서 지워요.
+   곡과 곡 사이는 빈 줄 하나.
 
    g      : 그룹  "a"=α 알파  "b"=β 베타  "g"=γ 감마  "d"=δ 델타  "e"=ε 엡실론
    star   : 하이라이트(우선 등록)할 곡이면 true (생략하면 예비곡)
@@ -23,29 +28,89 @@
    embed  : false로 하면 임베드를 숨김
 
    예시)
-   {g:"a", star:true, artist:"아티스트", title:"곡 제목", link:"https://youtu.be/...", len:"4:32", note:"한줄평"},
+   {
+     g: "a",
+     star: true,
+     artist: "아티스트",
+     title: "곡 제목",
+     link: "https://www.youtube.com/watch?v=...",
+     start: "1:21",
+     end: "1:50",
+     fade: 3,
+     loop: true,
+     color: "#2f5a3e",
+     note: `
+       첫 줄
+
+       둘째 문단
+     `,
+   },
    ============================================================ */
 const SONGS = [
-  {g:"b", star:true, artist:"Silentroom vs. Frums", title:"Aegleseeker, over the Horizon", link:"https://www.youtube.com/watch?v=6atS7dyEmTY",
-   start:"4:19", end:"5:00", fade:3, loop:true, loud:true, cover:"covers/aegleseeker.jpg", color:"#4a3a78",
-   note:`"And in that light I find deliverance."
-"그리고 그 빛 속에서 나는 구원을 찾는다."
+  {
+    g: "b",
+    star: true,
+    artist: "Silentroom vs. Frums",
+    title: "Aegleseeker, over the Horizon",
+    link: "https://www.youtube.com/watch?v=6atS7dyEmTY",
+    start: "4:19",
+    end: "5:00",
+    fade: 3,
+    loop: true,
+    loud: true,
+    cover: "covers/aegleseeker.jpg",
+    color: "#4a3a78",
+    note: `
+      "And in that light I find deliverance."
+      "그리고 그 빛 속에서 나는 구원을 찾는다."
 
-리듬게임 ARCAEA의 간판 수록곡, 작년 30강까지 올라갔던 Aegleseeker의 또 다른 풀 버전.
-이 곡의 작곡가는 Silentroom과 Frums 두 명으로, 작년 출품한 것은 Silentroom의 확장판인 ["Afterworld"](https://www.youtube.com/watch?v=wq7BdtAFU5w) 버전이었다.
+      리듬게임 ARCAEA의 간판 수록곡, 작년 30강까지 올라갔던 Aegleseeker의 또 다른 풀 버전.
+      이 곡의 작곡가는 Silentroom과 Frums 두 명으로, 작년 출품한 것은 Silentroom의 확장판인 ["Afterworld"](https://www.youtube.com/watch?v=wq7BdtAFU5w) 버전이었다.
 
-이번 싸벅에선 Frums의 "Over the Horizon" 버전을 소개한다.
-Frums의 야성은 작년 59강 ["XNOR XNOR XNOR"](https://www.youtube.com/watch?v=3qnrewFcnQs)의 월화수목금토일로 증명되었다. 이제 그가 말아주는, 빛 속에서 구원을 찾는 이의 전자적 질규(窒叫)를 들어보라.`},
+      이번 싸벅에선 Frums의 "Over the Horizon" 버전을 소개한다.
+      Frums의 야성은 작년 59강 ["XNOR XNOR XNOR"](https://www.youtube.com/watch?v=3qnrewFcnQs)의 월화수목금토일로 증명되었다. 이제 그가 말아주는, 빛 속에서 구원을 찾는 이의 전자적 질규(窒叫)를 들어보라.
+    `,
+  },
 
-  {g:"a", star:true, artist:"Rabpit", title:"Dream", link:"https://www.youtube.com/watch?v=UtAkwAYXcZo",
-   start:"2:12", end:"2:53", fade:3, loop:true, cover:"covers/dream.jpg", color:"#2f5a3e",
-   note:`이곳은 아주 아름다운 꿈 속이다.
+  {
+    g: "a",
+    star: true,
+    artist: "Rabpit",
+    title: "Dream",
+    link: "https://www.youtube.com/watch?v=UtAkwAYXcZo",
+    start: "2:12",
+    end: "2:53",
+    fade: 3,
+    loop: true,
+    cover: "covers/dream.jpg",
+    color: "#2f5a3e",
+    note: `
+      이곳은 아주 아름답고, 애절한 꿈 속이다.
 
-리듬게임 DEEMO를 플레이하는 모든 유저가 처음 마주한 이 곡은
-게임의 배경에 대한 설명을 단 2분짜리 곡에 녹여내었다.`},
+      리듬게임 DEEMO를 플레이하는 모든 유저가 처음 마주한 이 곡은
+      2분이라는 짧은 시간 안에 앞으로 비출 게임의 무대에 대한 모든 것을 전달했다.
 
-  {g:"d", star:true, artist:"NieN", title:"Stay Alive", link:"https://www.youtube.com/watch?v=9ERe9FTCg8Y",
-   start:"0:58", end:"1:27", fade:3, loop:true, color:"#7a2a33",
-   note:`2023년 작곡된 이 곡은 리듬게임 DJMAX RESPECT V의 EXTENSION 4 DLC에 수록되었다.
-AI 사용 논란이 지금보다 더 거셌던 당시 배경 애니메이션(BGA)에 Midjourney를 사용했음에도 큰 호응을 얻었는데 그 이유는...`},
+      그리고, 지금까지도...
+    `,
+  },
+
+  {
+    g: "d",
+    star: true,
+    artist: "NieN",
+    title: "Stay Alive",
+    link: "https://www.youtube.com/watch?v=9ERe9FTCg8Y",
+    start: "0:58",
+    end: "1:27",
+    fade: 3,
+    loop: true,
+    color: "#7a2a33",
+    note: `
+      2023년 작곡된 이 곡은 리듬게임 DJMAX RESPECT V의 EXTENSION 4 DLC에 수록되었다.
+      AI 사용 논란이 지금보다 더 거셌던 당시,
+      배경 애니메이션(BGA)에 Midjourney를 사용했음에도 큰 호응을 얻었다.
+
+      범람하는 매체의 홍수에서 가치를 가지는 것은 적절한 메시지가 아닐까?
+    `,
+  },
 ];
