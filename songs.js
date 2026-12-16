@@ -121,23 +121,6 @@ const SONGS = [
   },
 
   {
-    g: "e",
-    artist: "Frums",
-    title: "Mdrqnxtagon",
-    link: "https://www.youtube.com/watch?v=oScNbuVnCBw",
-    start: "0:00",
-    end: "0:20",
-    fade: 3,
-    loop: true,
-    loud: true,
-    cover: "covers/vignette.jpg",
-    color: "#0b0b0d",
-    note: `
-      # 죽어라.
-    `,
-  },
-
-  {
     g: "d",
     star: true,
     artist: "Frums",
@@ -160,24 +143,6 @@ const SONGS = [
       시간이 흘러가며 내가 할 수 없는 것이 늘어나고 정해진 길이 뭔지 깨달을 때마다
 
       외치고 싶었습니다. 그래도 사랑은 있을 거라고.
-    `,
-  },
-
-  {
-    g: "e",
-    star: true,
-    artist: "Frums",
-    title: "END OF SYSTEM",
-    link: "https://www.youtube.com/watch?v=qBTiAPL1Afk",
-    start: "1:40",
-    end: "1:55",
-    fade: 3,
-    loop: true,
-    loud: true,
-    cover: "covers/vignette.jpg",
-    color: "#0b0b0d",
-    note: `
-      시스템의 종말.
     `,
   },
 
@@ -320,6 +285,23 @@ const SONGS = [
       Sakuzyo가 자신의 곡인 [Lost Memory](https://www.youtube.com/watch?v=_oq9UAV028U)를 셀프 리믹스함.
 
       우리에겐 있지도 않은 노스탤지어에 대한 파워가 느껴짐.
+    `,
+  },
+
+  {
+    g: "e",
+    star: true,
+    artist: "Frums",
+    title: "Infinityyyy",
+    link: "https://www.youtube.com/watch?v=wV5V23yAQOc",
+    start: "0:00",
+    fade: 3,
+    loop: true,
+    cover: "covers/metacontinues.jpg",
+    color: "#2a2a2d",
+    note: `
+      반물질 캘 때 듣기 좋은 LSD.
+      무한이란 얼마나 무한한가.
     `,
   },
 ];
