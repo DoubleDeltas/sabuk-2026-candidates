@@ -117,4 +117,21 @@ const SONGS = [
       범람하는 매체의 홍수에서 가치를 가지는 것은 적절한 메시지가 아닐까?
     `,
   },
+
+  {
+    g: "e",
+    star: true,
+    artist: "Frums",
+    title: "Mdrqnxtagon",
+    link: "https://www.youtube.com/watch?v=oScNbuVnCBw",
+    start: "0:00",
+    end: "0:20",
+    fade: 3,
+    loop: true,
+    cover: "covers/mdrqnxtagon.jpg",
+    color: "#0b0b0d",
+    note: `
+      죽어라.
+    `,
+  },
 ];
