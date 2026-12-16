@@ -171,7 +171,7 @@ function embedTag(x){
   const id = ytId(x.link);
   if(!id || x.embed===false) return "";
   const i = players.length;
-  players.push({x, id, start:toSec(x.start)||0, end:toSec(x.end), fade:Number(x.fade)||0, loop:!!x.loop});
+  players.push({x, id, start:toSec(x.start)||0, end:toSec(x.end), fade:Number(x.fade)||0, loop:!!x.loop, caption:x.caption ? String(x.caption) : ""});
   const p = players[i];
   // 0초부터 끝까지(end 없음)면 곡 전체가 하이라이트 → FULL SONG
   const hl = (x.start != null || x.end != null)
@@ -186,19 +186,40 @@ function embedTag(x){
   </div>`;
 }
 
+// caption이 있으면 재생이 시작될 때 그 언어 자막 트랙을 골라요.
+// (playerVars만으로는 다른 언어나 자동 생성 자막이 켜질 때가 있어서 한 번 더 지정)
+function showCaption(p){
+  if(!p.caption || p.captionSet) return;
+  p.captionSet = true;
+  const pl = p.player;
+  try {
+    pl.loadModule("captions");
+    const pick = () => {
+      const list = pl.getOption("captions", "tracklist") || [];
+      const t = list.find(t => t.languageCode === p.caption && t.kind !== "asr")
+             || list.find(t => t.languageCode === p.caption)
+             || { languageCode: p.caption };
+      pl.setOption("captions", "track", t);
+    };
+    pick(); setTimeout(pick, 1000);
+  } catch(_){}
+}
+
 function onYouTubeIframeAPIReady(){
   players.forEach((p,i)=>{
     p.player = new YT.Player(`yt-${i}`, {
       videoId: p.id,
       playerVars: { start: Math.floor(p.start), rel: 0, playsinline: 1,
-                    ...(p.end && !p.loop ? { end: Math.ceil(p.end) } : {}) },
+                    ...(p.end && !p.loop ? { end: Math.ceil(p.end) } : {}),
+                    // caption: 그 언어 자막을 켠 채로 시작
+                    ...(p.caption ? { cc_load_policy: 1, cc_lang_pref: p.caption } : {}) },
       events: {
         onReady: () => {
           p.ready = true; applyVol(p, true);
           watchAd(p, i);
         },
         onStateChange: e => {
-          if(e.data === YT.PlayerState.PLAYING) watch(p);
+          if(e.data === YT.PlayerState.PLAYING){ watch(p); showCaption(p); }
           if(e.data === YT.PlayerState.ENDED && p.loop){ p.player.seekTo(p.start, true); p.player.playVideo(); }
         },
         onError: e => {
