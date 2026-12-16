@@ -122,7 +122,6 @@ const SONGS = [
 
   {
     g: "e",
-    star: true,
     artist: "Frums",
     title: "Mdrqnxtagon",
     link: "https://www.youtube.com/watch?v=oScNbuVnCBw",
@@ -130,10 +129,37 @@ const SONGS = [
     end: "0:20",
     fade: 3,
     loop: true,
-    cover: "covers/mdrqnxtagon.jpg",
+    loud: true,
+    cover: "covers/vignette.jpg",
     color: "#0b0b0d",
     note: `
       # 죽어라.
+    `,
+  },
+
+  {
+    g: "d",
+    star: true,
+    artist: "Frums",
+    title: "Absolute Zero",
+    link: "https://www.youtube.com/watch?v=sBhVo-E6ug4",
+    start: "1:06",
+    end: "1:55",
+    fade: 3,
+    loop: true,
+    cover: "covers/vignette.jpg",
+    color: "#0b0b0d",
+    note: `
+      꿈꾸던 어른이 되었나요?
+
+      한 해를 갈무리하는 연말이 점점 더 싸늘하게 느껴지는 것은
+      그저 허송세월로 보내며 움츠러들었던 내 시간들이 부끄럽기 때문이겠지요.
+
+      내가 즐거워하며 이룬 것들은 고집과 짐이 되고,
+      무너지는 삶에 동화되고,
+      시간이 흘러가며 내가 할 수 없는 것이 늘어나고 정해진 길이 뭔지 깨달을 때마다
+
+      외치고 싶었습니다. 그래도 사랑은 있을 거라고.
     `,
   },
 ];
