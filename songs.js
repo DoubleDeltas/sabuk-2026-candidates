@@ -214,4 +214,34 @@ const SONGS = [
       눈앞에 요정이 보임...
     `,
   },
+
+  {
+    g: "b",
+    star: true,
+    artist: "Nhato",
+    title: "Dear Eternity",
+    link: "https://www.youtube.com/watch?v=ojU8W_ZgAjs",
+    start: "0:00",
+    fade: 3,
+    loop: true,
+    cover: "covers/deareternity.jpg",
+    color: "#1b4f7a",
+  },
+
+  {
+    g: "b",
+    star: true,
+    artist: "Ssimille",
+    title: "미르",
+    link: "https://www.youtube.com/watch?v=O6CJbBVuMDE",
+    start: "1:17",
+    end: "1:55",
+    fade: 3,
+    loop: true,
+    cover: "covers/myrh.jpg",
+    color: "#c9ccd2",
+    note: `
+      얼쑤
+    `,
+  },
 ];
