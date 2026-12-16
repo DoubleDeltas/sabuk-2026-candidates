@@ -60,7 +60,8 @@
   .clip .tip{display:none;position:absolute;right:0;top:calc(100% + 6px);white-space:nowrap;background:#0b0c0d;color:var(--text);
     border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-size:12px;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.5)}
   .clip:hover .tip,.clip:focus-visible .tip{display:block}
-  .card.pick{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+  /* 모든 곡 카드에 채널 색 테두리 */
+  .card{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
   .title{font-weight:700;font-size:15px}
   .title a{color:inherit;text-decoration:none}
   .title a:hover{color:var(--c);text-decoration:underline}
@@ -261,8 +262,8 @@ const CLIP_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function render(){
   const main = document.getElementById("main"); main.innerHTML = "";
   GROUPS.forEach(G=>{
-    // 메인곡(star)이 항상 먼저, 같은 종류끼리는 songs.js에 적힌 순서대로
-    const items = SONGS.filter(x=>x.g===G.id).sort((a,b)=>!!b.star - !!a.star);
+    // songs.js에 적힌 순서대로
+    const items = SONGS.filter(x=>x.g===G.id);
     const sec = document.createElement("section");
     sec.style.setProperty("--c", color(G.id));
     sec.innerHTML = `<div class="sec-h"><h2>Channel <span class="ch ch-${G.id}">${G.name}</span></h2>${G.sub?`<span class="subt">${esc(G.sub)}</span>`:""}</div>`;
@@ -273,7 +274,7 @@ function render(){
       items.forEach(x=>{
         const t = x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title);
         grid.insertAdjacentHTML("beforeend", `
-          <div class="card${x.star?" pick":""}${x.color?" has-hl":""}"${x.color?` style="--hl:${esc(x.color)}${labelFg(x.color)?`;--hlfg:${labelFg(x.color)}`:""}"`:""}>
+          <div class="card${x.color?" has-hl":""}"${x.color?` style="--hl:${esc(x.color)}${labelFg(x.color)?`;--hlfg:${labelFg(x.color)}`:""}"`:""}>
             ${x.link?`<button class="clip" type="button" data-link="${esc(x.link)}" aria-label="링크 주소 복사">${CLIP_ICON}<span class="tip">링크 주소 복사</span></button>`:""}
             <div class="head">
               ${coverTag(x)}
