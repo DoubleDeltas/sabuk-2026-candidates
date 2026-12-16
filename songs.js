@@ -349,7 +349,7 @@ const SONGS = [
 
   {
     g: "d",
-    artist: "Pure100% / KASA",
+    artist: "Pure 100% / KASA",
     title: "Won't Back Down",
     link: "https://www.youtube.com/watch?v=rc3p4rVa77M",
     start: "0:34",
