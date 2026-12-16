@@ -221,11 +221,17 @@ const SONGS = [
     artist: "Nhato",
     title: "Dear Eternity",
     link: "https://www.youtube.com/watch?v=ojU8W_ZgAjs",
-    start: "0:00",
+    start: "2:30",
+    end: "3:12",
     fade: 3,
     loop: true,
     cover: "covers/deareternity.jpg",
     color: "#1b4f7a",
+    note: `
+      유튜브가 알고리즘으로 내려준 곡임...
+
+      심해처럼 깔리는 앰비언트와 온갖 수생생물들의 노이즈의 위로 얼음장처럼 깨지는 피아노가 인상적.
+    `,
   },
 
   {
