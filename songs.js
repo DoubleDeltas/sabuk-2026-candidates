@@ -222,7 +222,7 @@ const SONGS = [
     title: "Dear Eternity",
     link: "https://www.youtube.com/watch?v=ojU8W_ZgAjs",
     start: "2:30",
-    end: "3:12",
+    end: "3:15",
     fade: 3,
     loop: true,
     cover: "covers/deareternity.jpg",
@@ -245,7 +245,7 @@ const SONGS = [
     fade: 3,
     loop: true,
     cover: "covers/myrh.jpg",
-    color: "#c9ccd2",
+    color: "#a9c6e0",
     note: `
       얼쑤
     `,
