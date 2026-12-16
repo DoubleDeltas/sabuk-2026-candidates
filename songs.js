@@ -49,7 +49,7 @@
    ============================================================ */
 const SONGS = [
   {
-    g: "b",
+    g: "g",
     star: true,
     artist: "Silentroom vs. Frums",
     title: "Aegleseeker, over the Horizon",
