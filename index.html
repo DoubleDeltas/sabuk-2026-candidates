@@ -155,8 +155,9 @@ function embedTag(x){
   const i = players.length;
   players.push({x, id, start:toSec(x.start)||0, end:toSec(x.end), fade:Number(x.fade)||0, loop:!!x.loop});
   const p = players[i];
+  // 0초부터 끝까지(end 없음)면 곡 전체가 하이라이트 → FULL SONG
   const hl = (x.start != null || x.end != null)
-    ? `<span>HIGHLIGHT</span>` : "";
+    ? `<span>${!toSec(x.start) && toSec(x.end) == null ? "FULL SONG" : "HIGHLIGHT"}</span>` : "";
   const warn = (cls, mark, title, body) =>
     `<span class="warn ${cls}" tabindex="0" aria-label="${title}">⚠︎ ${mark}<span class="tip" role="tooltip"><b>${title}!</b>\n${body}</span></span>`;
   const warns = (x.loud ? warn("db", "dB", "데시벨 주의", "소리가 클 수 있습니다. 재생 전 마스터 볼륨을 적당히 조절해주세요.") : "")
