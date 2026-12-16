@@ -14,7 +14,8 @@
    title  : 곡 제목
    link   : 유튜브 링크
    len    : 길이 (생략 가능, 예: "4:32")
-   note   : 한줄평 (글 안에 [보이는 글자](https://주소) 로 쓰면 링크가 돼요)
+   note   : 한줄평 (글 안에 [보이는 글자](https://주소) 로 쓰면 링크가 돼요.
+            줄 앞에 "# " 을 붙이면 그 줄이 크게, "## " 은 조금 크게, "### " 은 살짝 크게 보여요)
    known  : 마전이 알 것 같으면 true (생략 가능)
    cover  : 자켓 이미지 주소 (생략하면 유튜브 썸네일을 자동으로 씀)
    color  : 카드 하이라이트 색 (예: "#4a3a78"). 카드 높이 50% 지점부터 아래로 갈수록 이 색이 돼요
@@ -62,8 +63,8 @@ const SONGS = [
     cover: "covers/aegleseeker.jpg",
     color: "#4a3a78",
     note: `
-      "And in that light I find deliverance."
-      "그리고 그 빛 속에서 나는 구원을 찾는다."
+      > "And in that light I find deliverance."
+      > "그리고 그 빛 속에서 나는 구원을 찾는다."
 
       리듬게임 ARCAEA의 간판 수록곡, 작년 30강까지 올라갔던 [Aegleseeker](https://www.youtube.com/watch?v=wq7BdtAFU5w)의 또 다른 풀 버전.
       이 곡의 작곡가는 Silentroom과 Frums 두 명으로, 작년 출품한 것은 Silentroom의 확장판인 "Afterworld" 버전이었다.
@@ -131,7 +132,7 @@ const SONGS = [
     cover: "covers/mdrqnxtagon.jpg",
     color: "#0b0b0d",
     note: `
-      죽어라.
+      # 죽어라.
     `,
   },
 ];
