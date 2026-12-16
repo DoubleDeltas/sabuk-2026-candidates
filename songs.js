@@ -322,6 +322,27 @@ const SONGS = [
       > 𐎼𐎠𐎱𐎹𐎢𐎫𐎠
 
       조영햄이 하는 리듬겜 maimai의 히든보스곡이라는데 자세한건 ㅁㄹㅋㅋ
+      자세한 설정은 [이 아저씨](https://www.youtube.com/watch?v=h9aolqWKKx0)가 잘 설명해줄거임
+    `,
+  },
+
+  {
+    g: "g",
+    star: true,
+    artist: "Gareth Coker feat. Aeralie Brighton",
+    title: "Light of Nibel",
+    link: "https://www.youtube.com/watch?v=t6vWDz5NzOY",
+    start: "1:23",
+    end: "1:57",
+    fade: 3,
+    loop: true,
+    cover: "covers/ori.jpg",
+    color: "#1d69c9",
+    note: `
+      세상에서 가장 아름다운 게임 중 하나라고 생각하는 오리와 눈 먼 숲(Ori and the Blind Forest) 크레딧 브금.
+      사운드트랙의 주요 멜로디를 리마인드하면서 대서사시의 막을 내린다.
+
+      솔직히 게임은 까먹었지만 브금만큼은 영원히 갖고 갈 거 같은 역작임.
     `,
   },
 ];
