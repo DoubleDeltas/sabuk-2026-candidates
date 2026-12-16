@@ -8,7 +8,7 @@
    본문은 다른 필드보다 한 단계 더 들여 써요. 공통 들여쓰기와 앞뒤 빈 줄은 페이지가 알아서 지워요.
    곡과 곡 사이는 빈 줄 하나.
 
-   g      : 그룹  "a"=α 알파  "b"=β 베타  "g"=γ 감마  "d"=δ 델타  "e"=ε 엡실론
+   g      : 그룹  "a"=α 알파  "b"=β 베타  "g"=γ 감마  "d"=δ 델타  "e"=ε 엡실론  "-"=Closed Channel
    artist : 아티스트
    title  : 곡 제목
    link   : 유튜브 링크
@@ -49,7 +49,7 @@
    ============================================================ */
 const SONGS = [
   {
-    g: "g",
+    g: "-",
     artist: "Silentroom vs. Frums",
     title: "Aegleseeker, over the Horizon",
     link: "https://www.youtube.com/watch?v=6atS7dyEmTY",
@@ -208,7 +208,7 @@ const SONGS = [
   },
 
   {
-    g: "b",
+    g: "-",
     artist: "Lena Raine",
     title: "Eld Unknown",
     link: "https://www.youtube.com/watch?v=G49EncT1T14",

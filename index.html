@@ -8,7 +8,7 @@
   :root{
     --bg:#1e1f22; --head:#111214; --panel:#2b2d31; --card:#313338; --line:#3f4147;
     --text:#e6e7ea; --muted:#9a9ca3; --accent:#f0b232;
-    --a:#5aa9ff; --b:#58d6a4; --g:#f0b232; --d:#ff7a9c; --e:#b48cff;
+    --a:#5aa9ff; --b:#58d6a4; --g:#f0b232; --d:#ff7a9c; --e:#b48cff; --closed:#8b8e96;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);
@@ -107,12 +107,13 @@
 <script src="songs.js"></script>
 <script>
 const GROUPS = [
-  // sub: 채널 부제 (비워 두면 표시 안 함)
+  // sub: 채널 부제 (비워 두면 표시 안 함) / label: 제목을 "Channel α" 대신 이 글자로 / css: 색 변수 이름 (생략하면 id)
   {id:"a", name:"α", sub:"ATMOSPHERE"},
   {id:"b", name:"β", sub:"BUILD-UP"},
   {id:"g", name:"γ", sub:"GOOSEBUMPS"},
   {id:"d", name:"δ", sub:"DELIVERY"},
   {id:"e", name:"ε", sub:"ENIGMA"},
+  {id:"-", name:"", label:"Closed Channel", css:"closed"},
 ];
 
 const color = id => getComputedStyle(document.documentElement).getPropertyValue("--"+id).trim();
@@ -265,8 +266,9 @@ function render(){
     // songs.js에 적힌 순서대로
     const items = SONGS.filter(x=>x.g===G.id);
     const sec = document.createElement("section");
-    sec.style.setProperty("--c", color(G.id));
-    sec.innerHTML = `<div class="sec-h"><h2>Channel <span class="ch ch-${G.id}">${G.name}</span></h2>${G.sub?`<span class="subt">${esc(G.sub)}</span>`:""}</div>`;
+    sec.style.setProperty("--c", color(G.css || G.id));
+    const h2 = G.label ? esc(G.label) : `Channel <span class="ch ch-${G.id}">${G.name}</span>`;
+    sec.innerHTML = `<div class="sec-h"><h2>${h2}</h2>${G.sub?`<span class="subt">${esc(G.sub)}</span>`:""}</div>`;
     if(!items.length){
       sec.insertAdjacentHTML("beforeend", `<div class="empty">아직 곡이 없어요</div>`);
     } else {
