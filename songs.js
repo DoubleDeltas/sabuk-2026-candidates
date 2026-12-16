@@ -196,4 +196,22 @@ const SONGS = [
       베일 속에 감싸인 장난스러운 축복이 심장을 간지르는 느낌
     `,
   },
+
+  {
+    g: "a",
+    star: true,
+    artist: "Hayato Sumino",
+    title: "frostline",
+    link: "https://www.youtube.com/watch?v=uvebFH0thek",
+    start: "2:11",
+    end: "2:40",
+    fade: 3,
+    loop: true,
+    cover: "covers/frostline.jpg",
+    color: "#6f9cc0",
+    note: `
+      (싸벅음추 리스트 업 중) 우연히 처음 들었는데 듣자마자 지나칠 수 없었음.
+      눈앞에 요정이 보임...
+    `,
+  },
 ];
