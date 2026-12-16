@@ -286,4 +286,21 @@ const SONGS = [
       기쁠 때 들으면 기쁘고 슬플 때 들으면 슬프게 들리는 이상한 곡
     `,
   },
+
+  {
+    g: "d",
+    star: true,
+    artist: "Ariyou feat. 重音テト",
+    title: "ニセモノの檻",
+    link: "https://www.youtube.com/watch?v=ITRT9zXCc0k",
+    start: "0:00",
+    end: "0:23",
+    fade: 3,
+    loop: true,
+    cover: "covers/nisemononoori.jpg",
+    color: "#ea1861",
+    note: `
+      테토를 일렉트릭 스윙에 찍어드시겠습니까?
+    `,
+  },
 ];
