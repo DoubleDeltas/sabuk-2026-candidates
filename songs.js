@@ -329,4 +329,20 @@ const SONGS = [
       솔직히 게임은 까먹었지만 브금만큼은 영원히 갖고 갈 거 같은 역작임.
     `,
   },
+
+  {
+    g: "b",
+    artist: "Ice",
+    title: "Pandora's Box",
+    link: "https://www.youtube.com/watch?v=6c--qKTY8eA",
+    start: "1:28",
+    end: "2:22",
+    fade: 3,
+    loop: true,
+    cover: "covers/adpiano5.jpg",
+    color: "#2852b7",
+    note: `
+      동화 속, 잠들어 있는 상자를 열어버린 아이들이 마법에 휘말리게 되는 내용의 우화를 보는 듯하다.
+    `,
+  },
 ];
