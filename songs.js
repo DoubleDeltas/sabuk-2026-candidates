@@ -323,7 +323,7 @@ const SONGS = [
     cover: "covers/ori.jpg",
     color: "#1d69c9",
     note: `
-      세상에서 가장 아름다운 게임 중 하나라고 생각하는 오리와 눈 먼 숲(Ori and the Blind Forest) 크레딧 브금.
+      세상에서 가장 아름다운 게임 중 하나라고 생각하는 오리와 눈먼 숲(Ori and the Blind Forest) 크레딧 브금.
       사운드트랙의 주요 멜로디를 리마인드하면서 대서사시의 막을 내린다.
 
       솔직히 게임은 까먹었지만 브금만큼은 영원히 갖고 갈 거 같은 역작임.
