@@ -358,5 +358,9 @@ const SONGS = [
     loop: true,
     cover: "covers/wontbackdown.jpg",
     color: "#89c7dd",
+    note: `
+      We won't back down.
+      우린 포기하지 않아.
+    `,
   },
 ];
