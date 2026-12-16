@@ -186,13 +186,21 @@ function embedTag(x){
   </div>`;
 }
 
-// caption이 있으면 재생이 시작될 때 그 언어 자막 트랙을 골라요.
-// (playerVars만으로는 다른 언어나 자동 생성 자막이 켜질 때가 있어서 한 번 더 지정)
+// 처음 재생이 시작될 때 자막을 정해요.
+// caption이 있으면 그 언어 자막 트랙을 고르고
+// (playerVars만으로는 다른 언어나 자동 생성 자막이 켜질 때가 있어서 한 번 더 지정),
+// 없으면 자막을 꺼요. (보는 사람의 유튜브 설정이나 영상 기본값으로 켜지는 것까지)
+// 처음 한 번만 정하니, 그 뒤에 직접 켜고 끄는 건 그대로 둬요.
 function showCaption(p){
-  if(!p.caption || p.captionSet) return;
+  if(p.captionSet) return;
   p.captionSet = true;
   const pl = p.player;
   try {
+    if(!p.caption){
+      const off = () => { pl.setOption("captions", "track", {}); pl.unloadModule("captions"); };
+      off(); setTimeout(off, 1000);
+      return;
+    }
     pl.loadModule("captions");
     const pick = () => {
       const list = pl.getOption("captions", "tracklist") || [];
@@ -211,8 +219,8 @@ function onYouTubeIframeAPIReady(){
       videoId: p.id,
       playerVars: { start: Math.floor(p.start), rel: 0, playsinline: 1,
                     ...(p.end && !p.loop ? { end: Math.ceil(p.end) } : {}),
-                    // caption: 그 언어 자막을 켠 채로 시작
-                    ...(p.caption ? { cc_load_policy: 1, cc_lang_pref: p.caption } : {}) },
+                    // caption: 그 언어 자막을 켠 채로 시작 / 없으면 자막 없이
+                    ...(p.caption ? { cc_load_policy: 1, cc_lang_pref: p.caption } : { cc_load_policy: 0 }) },
       events: {
         onReady: () => {
           p.ready = true; applyVol(p, true);
