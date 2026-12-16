@@ -340,7 +340,7 @@ const SONGS = [
     fade: 3,
     loop: true,
     cover: "covers/adpiano5.jpg",
-    color: "#2852b7",
+    color: "#885d96",
     note: `
       동화 속, 잠들어 있는 판도라의 상자를 열어버린 아이들이 마법에 휘말리게 되는 한 편의 우화.
       상자에 남아있는 건 분명 영원히 닳지 않는 순수한 희망일 것이다.
