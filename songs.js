@@ -346,4 +346,17 @@ const SONGS = [
       상자에 남아있는 건 분명 영원히 닳지 않는 순수한 희망일 것이다.
     `,
   },
+
+  {
+    g: "d",
+    artist: "Pure100% / KASA",
+    title: "Won't Back Down",
+    link: "https://www.youtube.com/watch?v=rc3p4rVa77M",
+    start: "0:34",
+    end: "1:23",
+    fade: 3,
+    loop: true,
+    cover: "covers/wontbackdown.jpg",
+    color: "#89c7dd",
+  },
 ];
