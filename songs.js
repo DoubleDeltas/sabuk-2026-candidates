@@ -303,4 +303,23 @@ const SONGS = [
       테토를 일렉트릭 스윙에 찍어드시겠습니까?
     `,
   },
+
+  {
+    g: "g",
+    star: true,
+    artist: "Sakuzyo",
+    title: "Lost Memory -Reprise-",
+    link: "https://www.youtube.com/watch?v=AZVaAhq9wgQ",
+    start: "1:22",
+    end: "2:05",
+    fade: 3,
+    loop: true,
+    cover: "covers/selfremixes.jpg",
+    color: "#e27e7e",
+    note: `
+      Sakuzyo가 자신의 곡인 [Lost Memory](https://www.youtube.com/watch?v=_oq9UAV028U)를 셀프 리믹스함.
+
+      우리에겐 있지도 않은 노스탤지어에 대한 파워가 느껴짐.
+    `,
+  },
 ];
