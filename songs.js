@@ -305,4 +305,21 @@ const SONGS = [
       무한이란 얼마나 무한한가.
     `,
   },
+
+  {
+    g: "e",
+    star: true,
+    artist: "sasakure.‌UK × TJ.hangneil",
+    title: "raputa",
+    link: "https://www.youtube.com/watch?v=xkuhv2PCqrw",
+    start: "1:37",
+    end: "2:23",
+    fade: 3,
+    loop: true,
+    cover: "covers/raputa.jpg",
+    color: "#e0201b",
+    note: `
+      조영햄이 하는 리듬겜 maimai의 히든보스곡이라는데 자세한건 ㅁㄹㅋㅋ
+    `,
+  },
 ];
