@@ -39,9 +39,8 @@
   .embed{width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#111214;border:1px solid var(--line);position:relative}
   .embed iframe,.embed>div{position:absolute;inset:0;width:100%;height:100%;border:0}
   .embed .err{display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--muted);font-size:13px}
-  .hl{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.04em;color:#c4c6cc;min-height:22px}
-  /* 라벨마다 어두운 알약 배경: 카드 아래쪽 그라데이션이 밝은 색이어도 잘 보이게 */
-  .hl > span{background:rgba(17,18,20,.82);border-radius:999px;padding:2px 9px;line-height:1.5}
+  /* --hlfg: 카드 색이 무채색에 가까우면 밝기에 따라 흰색/검은색 (labelFg 참고) */
+  .hl{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.04em;color:var(--hlfg,var(--muted));min-height:20px}
   /* 경고 기호: --w = 기호·테두리 색, --wb = 툴팁 제목 색 */
   .warn{position:relative;color:var(--w);font-weight:800;cursor:help;outline:none;letter-spacing:0}
   .warn.db{--w:#c99700;--wb:#e0b000}
@@ -147,6 +146,21 @@ function coverTag(x){
 }
 
 // 임베드: start~end 구간을 재생하고, fade초만큼 페이드 인/아웃, loop면 구간 반복.
+// 라벨 글자색: 카드 색(그라데이션 아래쪽)의 채도가 낮으면 밝기에 따라 흰색 또는 검은색.
+// 채도가 충분하면 "" → 기본 회색 그대로.
+const labelFg = hex => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
+  if(!m) return "";
+  const [r, g, b] = [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  const chroma = mx - mn;                                          // 0 = 무채색
+  const sat = chroma === 0 ? 0 : chroma / (1 - Math.abs(2 * l - 1)); // HSL 채도
+  if(sat >= 0.5 && chroma >= 0.2) return "";                     // 채도가 충분하면 기본색
+  const lin = c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  const L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);  // 상대 휘도
+  // 흰 글자와 검은 글자 중 대비가 더 큰 쪽
+  return (1.05) / (L + 0.05) >= (L + 0.05) / 0.05 ? "#ffffff" : "#000000";
+};
 const toSec = v => v==null||v==="" ? null : typeof v==="number" ? v
   : String(v).split(":").reduce((a,b)=>a*60+Number(b),0);
 const players = [];
@@ -258,7 +272,7 @@ function render(){
       items.forEach(x=>{
         const t = x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)}</a>` : esc(x.title);
         grid.insertAdjacentHTML("beforeend", `
-          <div class="card${x.star?" pick":""}${x.color?" has-hl":""}"${x.color?` style="--hl:${esc(x.color)}"`:""}>
+          <div class="card${x.star?" pick":""}${x.color?" has-hl":""}"${x.color?` style="--hl:${esc(x.color)}${labelFg(x.color)?`;--hlfg:${labelFg(x.color)}`:""}"`:""}>
             ${x.link?`<button class="clip" type="button" data-link="${esc(x.link)}" aria-label="링크 주소 복사">${CLIP_ICON}<span class="tip">링크 주소 복사</span></button>`:""}
             <div class="head">
               ${coverTag(x)}
