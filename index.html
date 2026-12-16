@@ -244,7 +244,8 @@ const CLIP_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function render(){
   const main = document.getElementById("main"); main.innerHTML = "";
   GROUPS.forEach(G=>{
-    const items = SONGS.filter(x=>x.g===G.id);
+    // 메인곡(star)이 항상 먼저, 같은 종류끼리는 songs.js에 적힌 순서대로
+    const items = SONGS.filter(x=>x.g===G.id).sort((a,b)=>!!b.star - !!a.star);
     const sec = document.createElement("section");
     sec.style.setProperty("--c", color(G.id));
     sec.innerHTML = `<div class="sec-h"><h2>Channel <span class="ch ch-${G.id}">${G.name}</span></h2>${G.sub?`<span class="subt">${esc(G.sub)}</span>`:""}</div>`;

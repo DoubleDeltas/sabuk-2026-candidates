@@ -162,4 +162,38 @@ const SONGS = [
       외치고 싶었습니다. 그래도 사랑은 있을 거라고.
     `,
   },
+
+  {
+    g: "e",
+    star: true,
+    artist: "Frums",
+    title: "END OF SYSTEM",
+    link: "https://www.youtube.com/watch?v=qBTiAPL1Afk",
+    start: "1:40",
+    end: "1:55",
+    fade: 3,
+    loop: true,
+    loud: true,
+    cover: "covers/vignette.jpg",
+    color: "#0b0b0d",
+    note: `
+      시스템의 종말.
+    `,
+  },
+
+  {
+    g: "a",
+    star: true,
+    artist: "Hayato Sumino",
+    title: "White Keys",
+    link: "https://www.youtube.com/watch?v=REPd5yQaLe8",
+    start: "0:00",
+    fade: 3,
+    loop: true,
+    cover: "covers/whitekeys.jpg",
+    color: "#ffffff",
+    note: `
+      베일 속에 감싸인 장난스러운 축복이 심장을 간지르는 느낌
+    `,
+  },
 ];
