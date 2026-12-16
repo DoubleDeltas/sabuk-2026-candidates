@@ -235,7 +235,7 @@ const SONGS = [
   },
 
   {
-    g: "b",
+    g: "g",
     star: true,
     artist: "Ssimille",
     title: "미르",
@@ -268,6 +268,22 @@ const SONGS = [
       깊다... 깊어...
 
       시련의 회당을 거닌다. 구리로 된 퍼즐이 발에 채이며 울리는 순진한 똑딱거림과 깊은 울림에 당신의 탐구심이 동하는 것이 들리지 않는가?
+    `,
+  },
+
+  {
+    g: "a",
+    artist: "a_hisa",
+    title: "Rainy Waltz",
+    link: "https://www.youtube.com/watch?v=IOz7xI7mofw",
+    start: "0:52",
+    end: "1:15",
+    fade: 3,
+    loop: true,
+    cover: "covers/rainywaltz.jpg",
+    color: "#4c98ba",
+    note: `
+      기쁠 때 들으면 기쁘고 슬플 때 들으면 슬프게 들리는 이상한 곡
     `,
   },
 ];
