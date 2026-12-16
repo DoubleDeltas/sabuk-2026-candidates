@@ -359,8 +359,10 @@ const SONGS = [
     cover: "covers/wontbackdown.jpg",
     color: "#89c7dd",
     note: `
-      We won't back down.
-      우린 포기하지 않아.
+      > We won't back down.
+      > 우린 포기하지 않아.
+
+      포터 로빈슨을 2분 13초 안에 꽉 눌러담은 느낌.
     `,
   },
 ];
