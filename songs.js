@@ -247,7 +247,27 @@ const SONGS = [
     cover: "covers/myrh.jpg",
     color: "#a9c6e0",
     note: `
-      얼쑤
+      국악을 EDM에 말아서 드셔보시겠습니까?
+      # 얼쑤!
+    `,
+  },
+
+  {
+    g: "b",
+    star: true,
+    artist: "Lena Raine",
+    title: "Eld Unknown",
+    link: "https://www.youtube.com/watch?v=G49EncT1T14",
+    start: "2:41",
+    end: "3:30",
+    fade: 3,
+    loop: true,
+    cover: "covers/trickytrials.jpg",
+    color: "#3f7470",
+    note: `
+      깊다... 깊어...
+
+      시련의 회당을 거닌다. 구리로 된 퍼즐이 발에 채이며 울리는 순진한 똑딱거림과 깊은 울림에 당신의 탐구심이 동하는 것이 들리지 않는가?
     `,
   },
 ];
