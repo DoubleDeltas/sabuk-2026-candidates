@@ -319,6 +319,8 @@ const SONGS = [
     cover: "covers/raputa.jpg",
     color: "#e0201b",
     note: `
+      > 𐎼𐎠𐎱𐎹𐎢𐎫𐎠
+
       조영햄이 하는 리듬겜 maimai의 히든보스곡이라는데 자세한건 ㅁㄹㅋㅋ
     `,
   },
