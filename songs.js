@@ -3,12 +3,14 @@
    ------------------------------------------------------------
    한 곡 = { ... } 하나. 아래 예시를 복사해서 SONGS 안에 붙여넣으세요.
    형식: 한 줄에 필드 하나, `이름: 값,` (콜론 뒤 한 칸).
-   필드 순서: g, artist, title, link, len, known, start, end, fade, loop, loud, flash, embed, caption, cover, color, note
+   필드 순서: g, no, reg, artist, title, link, len, known, start, end, fade, loop, loud, flash, embed, caption, cover, color, note
    note는 맨 끝에 두고 백틱(`)으로 감싸요. 여는 백틱 뒤와 닫는 백틱 앞에서 줄을 바꾸고,
    본문은 다른 필드보다 한 단계 더 들여 써요. 공통 들여쓰기와 앞뒤 빈 줄은 페이지가 알아서 지워요.
    곡과 곡 사이는 빈 줄 하나.
 
    g      : 그룹  "a"=α 알파  "b"=β 베타  "g"=γ 감마  "d"=δ 델타  "e"=ε 엡실론  "-"=Closed Channel
+   no     : 등록한 순서대로 채널마다 매긴 번호 (예: "a1", "b3"). 카드 오른쪽에 #α1처럼 표시
+   reg    : 신청곡 시트에 등록된 번호 (예: 171). 생략하면 "-"로 표시
    artist : 아티스트
    title  : 곡 제목
    link   : 유튜브 링크
@@ -51,6 +53,7 @@
 const SONGS = [
   {
     g: "-",
+    no: "g1",
     artist: "Silentroom vs. Frums",
     title: "Aegleseeker, over the Horizon",
     link: "https://www.youtube.com/watch?v=6atS7dyEmTY",
@@ -75,6 +78,8 @@ const SONGS = [
 
   {
     g: "a",
+    no: "a1",
+    reg: 171,
     artist: "Rabpit",
     title: "Dream",
     link: "https://www.youtube.com/watch?v=UtAkwAYXcZo",
@@ -97,6 +102,8 @@ const SONGS = [
 
   {
     g: "d",
+    no: "d1",
+    reg: 179,
     artist: "NieN",
     title: "Stay Alive",
     link: "https://www.youtube.com/watch?v=9ERe9FTCg8Y",
@@ -118,6 +125,8 @@ const SONGS = [
 
   {
     g: "d",
+    no: "d2",
+    reg: 180,
     artist: "Frums",
     title: "Absolute Zero",
     link: "https://www.youtube.com/watch?v=sBhVo-E6ug4",
@@ -143,6 +152,8 @@ const SONGS = [
 
   {
     g: "a",
+    no: "a2",
+    reg: 172,
     artist: "Hayato Sumino",
     title: "White Keys",
     link: "https://www.youtube.com/watch?v=REPd5yQaLe8",
@@ -158,6 +169,8 @@ const SONGS = [
 
   {
     g: "a",
+    no: "a3",
+    reg: 173,
     artist: "Hayato Sumino",
     title: "frostline",
     link: "https://www.youtube.com/watch?v=uvebFH0thek",
@@ -175,6 +188,8 @@ const SONGS = [
 
   {
     g: "b",
+    no: "b1",
+    reg: 175,
     artist: "Nhato",
     title: "Dear Eternity",
     link: "https://www.youtube.com/watch?v=ojU8W_ZgAjs",
@@ -193,6 +208,8 @@ const SONGS = [
 
   {
     g: "g",
+    no: "g2",
+    reg: 176,
     artist: "Ssimille",
     title: "미르",
     link: "https://www.youtube.com/watch?v=O6CJbBVuMDE",
@@ -210,6 +227,7 @@ const SONGS = [
 
   {
     g: "-",
+    no: "b2",
     artist: "Lena Raine",
     title: "Eld Unknown",
     link: "https://www.youtube.com/watch?v=G49EncT1T14",
@@ -228,6 +246,8 @@ const SONGS = [
 
   {
     g: "a",
+    no: "a4",
+    reg: 174,
     artist: "a_hisa",
     title: "Rainy Waltz",
     link: "https://www.youtube.com/watch?v=IOz7xI7mofw",
@@ -244,6 +264,8 @@ const SONGS = [
 
   {
     g: "d",
+    no: "d3",
+    reg: 181,
     artist: "Ariyou feat. 重音テト",
     title: "ニセモノの檻",
     link: "https://www.youtube.com/watch?v=ITRT9zXCc0k",
@@ -260,6 +282,8 @@ const SONGS = [
 
   {
     g: "g",
+    no: "g3",
+    reg: 177,
     artist: "Sakuzyo",
     title: "Lost Memory -Reprise-",
     link: "https://www.youtube.com/watch?v=AZVaAhq9wgQ",
@@ -278,6 +302,8 @@ const SONGS = [
 
   {
     g: "e",
+    no: "e1",
+    reg: 182,
     artist: "Frums",
     title: "Infinityyyy",
     link: "https://www.youtube.com/watch?v=wV5V23yAQOc",
@@ -295,6 +321,8 @@ const SONGS = [
 
   {
     g: "e",
+    no: "e2",
+    reg: 183,
     artist: "sasakure.‌UK × TJ.hangneil",
     title: "raputa",
     link: "https://www.youtube.com/watch?v=xkuhv2PCqrw",
@@ -314,6 +342,8 @@ const SONGS = [
 
   {
     g: "g",
+    no: "g4",
+    reg: 178,
     artist: "Gareth Coker feat. Aeralie Brighton",
     title: "Light of Nibel",
     link: "https://www.youtube.com/watch?v=t6vWDz5NzOY",
@@ -333,6 +363,8 @@ const SONGS = [
 
   {
     g: "b",
+    no: "b3",
+    reg: 187,
     artist: "Ice",
     title: "Pandora's Box",
     link: "https://www.youtube.com/watch?v=6c--qKTY8eA",
@@ -350,6 +382,8 @@ const SONGS = [
 
   {
     g: "d",
+    no: "d4",
+    reg: 188,
     artist: "Pure 100% / KASA",
     title: "Won't Back Down",
     link: "https://www.youtube.com/watch?v=rc3p4rVa77M",
